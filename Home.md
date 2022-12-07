@@ -1,4 +1,4 @@
-# Welcome to the Chucklenuts_DBL Documentation
+**Welcome to the Chucklenuts_DBL Documentation**
 
 ### **TABLE OF CONTENTS**
 
