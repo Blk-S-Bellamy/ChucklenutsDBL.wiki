@@ -11,7 +11,7 @@
   * Tables
   * Databases
 * Tool Usage
-  * Creation
+  * Functions
   * Command Line Applications
 
 
