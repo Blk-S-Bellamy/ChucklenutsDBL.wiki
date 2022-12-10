@@ -1,1 +1,40 @@
-SQL Basics
+## **What is Sqlite3?**
+
+NOTE: This wiki page is composed mostly of segments from [Sqlite3 documentation](https://docs.python.org/3/library/sqlite3.html) and all paragraphs containing quoted content will be sourced at the end of the paragraph. All credit for these goes to the respective authors.
+
+SQLite is a C library that provides a lightweight disk-based database that doesn’t require a separate server process and allows accessing the database using a nonstandard variant of the SQL query language. Some applications can use SQLite for internal data storage. It’s also possible to prototype an application using SQLite and then port the code to a larger database such as PostgreSQL or Oracle.[[0]](https://docs.python.org/3/library/sqlite3.html)
+
+### **Pros of Sqlite3?**
+* fast and easy database creation and modification
+* in Python3 standard
+* lightweight SQL databases
+* easy to read structure
+* fast database interactions
+
+### **Cons of Sqlite3**
+* single query at a time, not multiple
+* less features than DBMS like MySQL
+
+## **Creating Databases**
+
+First, we need to create a new database and open a database connection to allow sqlite3 to work with it. Call [sqlite3.connect()](https://docs.python.org/3/library/sqlite3.html#sqlite3.connect) to to create a connection to the database tutorial.db in the current working directory, implicitly creating it if it does not exist:[[0]](https://docs.python.org/3/library/sqlite3.html)
+
+```python
+import sqlite3
+con = sqlite3.connect("tutorial.db")
+```
+
+The returned [Connection](https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection) object con represents the connection to the on-disk database.[[0]](https://docs.python.org/3/library/sqlite3.html)
+
+In order to execute SQL statements and fetch results from SQL queries, we will need to use a database cursor. Call [con.cursor()](https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.cursor) to create the [Cursor](https://docs.python.org/3/library/sqlite3.html#sqlite3.Cursor):[[0]](https://docs.python.org/3/library/sqlite3.html)
+
+```python
+cur = con.cursor()
+```
+
+## **Create Tables**
+Now that we have created a database and started a cursor in that database, the next step is to create a table in that db. We can do this using the `CREATE TABLE` command like so:
+
+```python
+cur.execute("CREATE TABLE testing(data1, data1, timestamp)")
+```
