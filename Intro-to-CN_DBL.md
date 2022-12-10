@@ -11,7 +11,7 @@ These are the heart of CNDBL capabilities and are called by a user for everythin
 Although these can serve important roles, they are designed as small functions to outsource tasks off a core function. Most of these are specialized to helping a function to such a degree that their use case is limited and for this reason, secondary functions are not included in the user guide as callable functions.
 
 3. Tool Functions
-Small console programs launched with a single function. This allows remote access and data analysis through a fast method.
+Small console programs launched with a single function. This allows remote access and data analysis through a fast, efficient method. Tools use core functions to operate but provide a UI with which to use them.
 
 ## Functions
 All of the current functions will be listed here. Any other not listed are not made for use by a user but instead secondary functions to accomplish important specific tasks.
