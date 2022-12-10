@@ -78,18 +78,18 @@ conn.commit()
 ```
 
 **After of of the first two functions, the table would look like this:**
-|data1|data2|timestamp|
-| --- | --- | --- |
-|bob|US|1670650011|
-|   |   |   |
-|   |   |   |
+|(rowid)|data1|data2|timestamp|
+| --- | --- | --- | --- |
+|0|bob|US|1670650011|
+|1|   |   |   |
+|2|   |   |   |
 
 **After the third method, we dynamically inserted a list of variables so the table appears like this:**
-|data1|data2|timestamp|
-| --- | --- | --- |
-|bob|US|1670650011|
-|steve|UK|1670650011|
-|   |   |   |
+|(rowid)|data1|data2|timestamp|
+| --- | --- | --- | --- |
+|0|bob|US|1670650011|
+|1|steve|UK|1670650011|
+|2|   |   |   |
 
 ## **Select Data**
 Once we have inserted data into our created database, we can fetch it using a query and then define the results as a variable using `res.fetchall`. Now we assign the result to res, and call res.fetchall to fetch the resulting rows
@@ -105,8 +105,28 @@ Assuming we input both data tuples from the previous section, the `SELECT *` sim
 [('bob', 'US', 1670650011), ('steve', 'UK', 1670650011)]
 ```
 
-## **Consclusion**
-This was a very basic tutorial on the simplest of tasks in Sqlite, in order to use CNDBL, simply use this basic knowledge and apply it to functions, for example:
+## **Deleting Data**
+Deleting data in a table is a similar statement to selecting. To delete the 'bob' row using rowid, the command would be:
+
+```python
+cur.execute('DELETE FROM testing WHERE ROWID=0')
+```
+BEFORE
+|(rowid)|data1|data2|timestamp|
+| --- | --- | --- | --- |
+|0|bob|US|1670650011|
+|1|steve|UK|1670650011|
+|2|   |   |   |
+
+AFTER
+|(rowid)|data1|data2|timestamp|
+| --- | --- | --- | --- |
+|0||||
+|1|steve|UK|1670650011|
+|2|   |   |   |
+
+## **Conclusion**
+This was a very basic tutorial on the simplest of tasks in Sqlite, in order to use CNDBL, simply use this basic knowledge and apply it to functions, for example: 
 
 ```python
 # A command to input a list of tuples into a database table
