@@ -89,7 +89,7 @@ EXAMPLE:
 
 tuple_list = [('bob', 'US', 1670650011), ('steve', 'UK', 1670650011)]
 
-insert_mult('database_name', 'table', tuple_list)
+insert_mult('general', 'tdata', tuple_list)
 ```
 
 TABLE:
@@ -103,9 +103,17 @@ TABLE:
 
 🔁RETURNS:` boolean`
 
-### 🔻db_pathfinder
+### 🔻db_pathfinder !!WILL HAVE RETURN [0] BE A BOOLEAN SOON
 return the path to a database if it exists.  the database name returned is the name with '.db' attached. like: example > example.db.
 the function will work without '.db' at the end of the database_name.
+
+EXAMPLE:
+```python
+# a database named general has been created with a table called tdata.
+
+# dbname checks and makes sure the input ends in ".db" and if not, adds ".db" and returns the name
+dbname, pathway = db_pathfinder('general')
+```
 
 🔠SYNTAX:` db_pathfinder(database_name)`
 
@@ -114,12 +122,26 @@ the function will work without '.db' at the end of the database_name.
 ### 🔻find_database_structure
 Return all database, tables, variables, and their data types in the form of a nested list.
 
-🔠SYNTAX:` find_database_structure(database_name, table_name)`
+EXAMPLE:
+```python
+# all databases defined in the setup of CNDBL will be included in the list
+st = find_database_structure()
+print(st)
+```
+
+🔠SYNTAX:` find_database_structure()`
 
 🔁RETURNS:` structure_string`
 
 ### 🔻generate_db_visualizer
 Return a printable variable showing a flow chart of all programmed databases, their tables, variables, and data types.
+
+EXAMPLE:
+```python
+# all databases defined in the setup of CNDBL will be included in the database visualizer string
+db_v = generate_db_visualizer()
+print(db_v)
+```
 
 🔠SYNTAX:` generate_db_visualizer()`
 
@@ -128,6 +150,28 @@ Return a printable variable showing a flow chart of all programmed databases, th
 ### 🔻poke_dbs
 Search for a all databases, tables in a database, or variable-type sets in a table by leaving the table, or table and database_name variables in the function call as an empty string.
 
+```python
+# find all databases defined in startup section:
+t_f, databases = poke_dbs('', '')
+
+# find all tables in a predefined database called 'general'
+t_f, tables = poke_dbs('general', '') 
+
+# find all variables and their types in a database 'general' and table 'tdata'
+t_f, var = poke_dbs('general', 'tdata')
+
+# a user input can be confirmed to be a real database through using the return boolean to loop until the database can be found
+confirmed = False
+while not confirmed
+dbi = input('Please type the name of a database')
+t_f, database = poke_dbs(dbi, '')
+
+if t_f is False:
+    pass
+else:
+    confirmed = True
+```
+
 🔠SYNTAX:` poke_dbs(database_name, table)`
 
 🔁RETURNS:` boolean, results`
@@ -135,6 +179,10 @@ Search for a all databases, tables in a database, or variable-type sets in a tab
 ### 🔻poke_dbs_ui
 Call a terminal based tool which enables easy searching without repeated function calls. Also provides additional information regarding table variables.
 
+Example:
+```python
+poke_dbs_ui()
+```
 🔠SYNTAX:` poke_dbs_ui()`
 
 🔁RETURNS:` None`
@@ -142,6 +190,10 @@ Call a terminal based tool which enables easy searching without repeated functio
 ### 🔻database_terminal
 Call a terminal based tool which allows the entering of SQL commands individually or in succession using a command queue. Other uses are for fetching and exporting database information without writing and running code.
 
+Example:
+```python
+database_terminal()
+```
 🔠SYNTAX:` database_terminal(database_name)`
 
 🔁RETURNS:` None`
@@ -149,6 +201,10 @@ Call a terminal based tool which allows the entering of SQL commands individuall
 ### 🔻terminal_manager
 Call a terminal based tool which allows opening and closing database SQL terminals in all the CNDBL databases with a UI. a database selector menu for database_terminal().
 
+Example:
+```python
+terminal_manager()
+```
 🔠SYNTAX:` terminal_manager()`
 
 🔁RETURNS:` None`
