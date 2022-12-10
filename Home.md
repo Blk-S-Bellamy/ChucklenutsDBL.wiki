@@ -15,6 +15,3 @@ In order to utilize this database fully, it is advisable to read function docume
 * Tool Usage
   * Functions
   * Command Line Applications
-
-
-
