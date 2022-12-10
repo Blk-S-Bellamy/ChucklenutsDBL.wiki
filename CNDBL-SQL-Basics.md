@@ -117,7 +117,7 @@ conn = sqlite3.connect(Pathway)
 c = conn.cursor()
 
 tuple_list = [('bob', 'US', 1670650011), ('steve', 'UK', 1670650011)]
-cur.executemany('INSERT INTO testing(data1, data2, timestamp) VALUES(?, ?, ?)', tuple_list
+c.executemany('INSERT INTO testing(data1, data2, timestamp) VALUES(?, ?, ?)', tuple_list
 conn.commit()
 
 # Using CNDBL insert_mult function:
