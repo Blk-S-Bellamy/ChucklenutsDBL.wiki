@@ -52,16 +52,48 @@ The `testing` is the table name and the tuple `(data1 TEXT, data1 TEXT, timestam
 ## **Insert Data**
 A simple insert statement requires a connection to a database be made and a cursor opened before using the following:
 
-**Non-Dynamic** [[0]](https://docs.python.org/3/library/sqlite3.html)
+**1. Non-Dynamic**(one)
 ```Python
 cur.execute('''
-    INSERT INTO testing VALUES
-        ('bob', US, 1670650011),
-        ('steve', UK, 1670650011)
+    INSERT INTO testing VALUES('bob', 'US', 1670650011),
 """)
 ```
 
-Dynamic Data
+**2. Dynamic Data (one)**
 ```python
+input1 = 'bob'
+input2 = 'US'
+time =  1670650011
 cur.execute('INSERT INTO testing(data1, data2, timestamp) VALUES(?, ?, ?)' (input1, input2, time) 
 ```
+
+**3. Dynamic Data (all)**
+```python
+tuple_list = [('bob', 'US', 1670650011), ('steve', 'UK', 1670650011)]
+
+cur.executemany('INSERT INTO testing(data1, data2, timestamp) VALUES(?, ?, ?)', tuple_list
+```
+
+**After of of the first two functions, the table would look like this:**
+|data1|data2|timestamp|
+| --- | --- | --- |
+|bob|US|1670650011|
+|   |   |   |
+|   |   |   |
+
+**After the third method, we dynamically inserted a list of variables so the table appears like this:**
+|data1|data2|timestamp|
+| --- | --- | --- |
+|bob|US|1670650011|
+|steve|UK|1670650011|
+|   |   |   |
+
+## **Select Data**
+Once we have inserted data into our created database, we can fetch it using a query and then define the results as a variable using `res.fetchall`
+assign the result to res, and call [res.fetchone()](https://docs.python.org/3/library/sqlite3.html#sqlite3.Cursor.fetchone) to fetch the resulting row
+
+```python
+res = cur.execute("SELECT * FROM testing")
+res.fetchall()
+```
+
