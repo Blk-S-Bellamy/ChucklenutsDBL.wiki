@@ -1,21 +1,21 @@
-## **What is Sqlite3?**
+## 🔹**What is Sqlite3?**
 
 NOTE: This wiki page is composed mostly of segments from [Sqlite3 documentation](https://docs.python.org/3/library/sqlite3.html) and all paragraphs containing quoted content will be sourced at the end of the paragraph. All credit for these goes to the respective authors. For help with queries, read through the documentation [here](https://www.tutorialspoint.com/sqlite/index.htm)
 
 SQLite is a C library that provides a lightweight disk-based database that doesn’t require a separate server process and allows accessing the database using a nonstandard variant of the SQL query language. Some applications can use SQLite for internal data storage. It’s also possible to prototype an application using SQLite and then port the code to a larger database such as PostgreSQL or Oracle.[[0]](https://docs.python.org/3/library/sqlite3.html)
 
-### **Pros of Sqlite3?**
+### 🔹**Pros of Sqlite3?**
 * fast and easy database creation and modification
 * in Python3 standard
 * lightweight SQL databases
 * easy to read structure
 * fast database interactions
 
-### **Cons of Sqlite3**
+### 🔹**Cons of Sqlite3**
 * single query at a time, not multiple
 * less features than DBMS like MySQL
 
-## **Creating Databases**
+## 🔹**Creating Databases**
 
 First, we need to create a new database and open a database connection to allow sqlite3 to work with it. Call [sqlite3.connect()](https://docs.python.org/3/library/sqlite3.html#sqlite3.connect) to to create a connection to the database tutorial.db in the current working directory, implicitly creating it if it does not exist:[[0]](https://docs.python.org/3/library/sqlite3.html)
 
@@ -32,7 +32,7 @@ In order to execute SQL statements and fetch results from SQL queries, we will n
 cur = con.cursor()
 ```
 
-## **Create Tables**
+## 🔹**Create Tables**
 Now that we have created a database and started a cursor in that database, the next step is to create a table in that db. We can do this using the `CREATE TABLE` command like so:
 
 ```python
@@ -49,7 +49,7 @@ Our table would look like this:
 
 The `testing` is the table name and the tuple `(data1 TEXT, data1 TEXT, timestamp REAL)` contains sets consisting of a variable to put in the table, and that variables datatype. It is of note that you ___can___ leave out the datatype ("TEXT" and "REAL" in this case) due to Sqlite's "flexible type" feature ___however, it is good practice to include these___,
 
-## **Insert Data**
+## 🔹**Insert Data**
 A simple insert statement requires a connection to a database be made and a cursor opened before using the following:
 
 **1. Non-Dynamic** (one)
@@ -91,7 +91,7 @@ conn.commit()
 |1|steve|UK|1670650011|
 |2|   |   |   |
 
-## **Select Data**
+## 🔹**Select Data**
 Once we have inserted data into our created database, we can fetch it using a query and then define the results as a variable using `res.fetchall`. Now we assign the result to res, and call res.fetchall to fetch the resulting rows
 
 ```python
@@ -105,7 +105,7 @@ Assuming we input both data tuples from the previous section, the `SELECT *` sim
 [('bob', 'US', 1670650011), ('steve', 'UK', 1670650011)]
 ```
 
-## **Deleting Data**
+## 🔹**Deleting Data**
 Deleting data in a table is a similar statement to selecting. To delete the 'bob' row using rowid, the command would be:
 
 ```python
@@ -127,7 +127,7 @@ AFTER
 
 This is just an example of the most basic Sqlite and it is important to research the other syntax useful to managing a database. One good source for queries is [here](https://www.tutorialspoint.com/sqlite/index.htm)
 
-## **Conclusion**
+## 🔹**Conclusion**
 This was a very basic tutorial on the simplest of tasks in Sqlite, in order to use CNDBL, simply use this basic knowledge and apply it to functions, for example: 
 
 ```python
