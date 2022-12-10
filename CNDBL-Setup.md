@@ -55,3 +55,10 @@ db_and_table_list = [('general.db', ['tdata', 'tdata2'])]
 db_and_table_list = [('general.db', ['tdata', 'tdata2']),
                      ('general2.db', ['tdata', 'tdata2'])]
 ```
+
+### **Deploy Database**
+To deploy the database simple call the function `refresh_database_structure()` like so:
+```
+refresh_database_structure()
+```
+This will create tables, and databases if they do not already exist but will not overwrite or lose any data if the structures are already there. This means you have created your database! now would be a good time to look over the 'functions' wiki page to learn what already exists to help you. REMEMBER: All databases created can be interacted with normally using sqlite3 for python. This means if you want to use or program your own functions it is easy!
