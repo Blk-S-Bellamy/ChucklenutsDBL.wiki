@@ -49,6 +49,13 @@ EXAMPLE: if inputting into a table with variables 'e1|e2|e3|e4' the tuple would 
 insert a list of tuples into a database table. Tuples should contain an input for every variable in the database table.
 EXAMPLE: if inputting into a table with variables '|e1|e2|e3|e4|' the tuple would be (str, str, str, str). After constructing all tuples, simply put them into a list like so: [(),(),()] and pass to the function.
 
+```python
+# Using CNDBL insert_mult function:
+tuple_list = [('bob', 'US', 1670650011), ('steve', 'UK', 1670650011)]
+
+insert_mult('database_name', 'table', tuple_list)
+```
+
 🔠SYNTAX:` input_mult(db_name, table, list_of_tuples)`
 
 🔁RETURNS:` boolean`
