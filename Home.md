@@ -4,7 +4,7 @@ In order to utilize this database fully, it is advisable to read function docume
 
 ### **TABLE OF CONTENTS**
 
-* Intro to CN_DBL
+* Function Usage
   * Dependencies
   * Features
 * Initial Setup
