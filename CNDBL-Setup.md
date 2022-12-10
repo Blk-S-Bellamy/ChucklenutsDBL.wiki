@@ -43,6 +43,7 @@ Next, we use the key to the variables in creating our tables. each number in the
 table_variable_keys = {'tdata': [1, 2, 3],
 		       'tdata2': [1, 2, 3]}
 ```
+❗If there is an error with a table being created and syntax is not the issue, try changing the name. Some table names cannot be used when defining a table in Sqlite3
 
 ### **Define Databases**
 
@@ -55,6 +56,7 @@ db_and_table_list = [('general.db', ['tdata', 'tdata2'])]
 db_and_table_list = [('general.db', ['tdata', 'tdata2']),
                      ('general2.db', ['tdata', 'tdata2'])]
 ```
+❗If there is an error with a table being created and syntax is not the issue, try changing the name. Some table names cannot be used when defining a table in Sqlite3
 
 ### **Deploy Database**
 To deploy the database simple call the function `refresh_database_structure()` like so:
