@@ -107,8 +107,7 @@ TABLE:
 🔁RETURNS:` boolean`
 
 ### 🔻db_findpath
-return the path to a database if it exists.  the database name returned is the name with '.db' attached. like: example > example.db.
-the function will work without '.db' at the end of the database_name.
+return the path to a database if it exists.  the database name returned is the name with '.db' attached. Example: 'testing' >returns> 'testing.db'. The function will work without '.db' at the end of the database_name.
 
 EXAMPLE:
 ```python
