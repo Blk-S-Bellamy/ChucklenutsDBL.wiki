@@ -14,7 +14,7 @@ table_variable_keys = {'table1': [0, 0, 0]}
 table_variables_dict = {1: ["name", "datatype"]}
 
 ```
-## Adding custom components
+## Adding database components
 To create the database(s), you need variables, tables to store those variables, and databases to store those tables. The following section will show you how to make a database called "general" with two tables, "tdata" and "Tdata2". The variables in both are |name|place|timestamp| and the tables would look like this:
 
 **Tdata**
