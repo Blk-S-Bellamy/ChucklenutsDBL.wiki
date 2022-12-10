@@ -52,7 +52,7 @@ The `testing` is the table name and the tuple `(data1 TEXT, data1 TEXT, timestam
 ## **Insert Data**
 A simple insert statement requires a connection to a database be made and a cursor opened before using the following:
 
-**1. Non-Dynamic**(one)
+**1. Non-Dynamic** (one)
 ```Python
 cur.execute('''
     INSERT INTO testing VALUES('bob', 'US', 1670650011),
