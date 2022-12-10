@@ -3,6 +3,7 @@ Thanks for using CNDBL, the following are the basics of using the program. Stick
 
 ## Function Usage
 The CNDBL the source code are always one of three types:
+
 1. Core Function
 These are the heart of CNDBL capabilities and are called by a user for everything from database creation to inputting information to a file. All of the core function can be found in the wiki.
 
@@ -15,66 +16,90 @@ Small console programs launched with a single function. This allows remote acces
 ## Functions
 All of the current functions will be listed here. Any other not listed are not made for use by a user but instead secondary functions to accomplish important specific tasks.
 
-### 🔻program_info()
+### 🔻program_info
 Print to the console the program information.
 
-🔁RETURNS: None
+🔠SYNTAX:` program_info()`
 
-### 🔻setup()
+🔁RETURNS:` None`
+
+### 🔻setup
 Print setup information to the console screen.
 
-🔁RETURNS: None
+🔠SYNTAX:` setup()`
 
-### 🔻refresh_database_structures()
+🔁RETURNS:` None`
+
+### 🔻refresh_database_structures
 All database structures defined in the setup will be created if they do not already exist.
 
-🔁RETURNS: None
+🔠SYNTAX:` refresh_database_structures()`
 
-### 🔻input_one(db_name, table, insert_tuple)
+🔁RETURNS:` None`
+
+### 🔻input_one
 input one tuple into a database table, tuple should contain an input for every variable in the database table.
 EXAMPLE: if inputting into a table with variables 'e1|e2|e3|e4' the tuple would be (str, str, str, str).
 
-🔁RETURNS: boolean
+🔠SYNTAX:` input_one(db_name, table, insert_tuple) `
 
-### 🔻input_mult(db_name, table, list_of_tuples)
+🔁RETURNS:` boolean`
+
+### 🔻input_mult
 insert a list of tuples into a database table. Tuples should contain an input for every variable in the database table.
 EXAMPLE: if inputting into a table with variables '|e1|e2|e3|e4|' the tuple would be (str, str, str, str). After constructing all tuples, simply put them into a list like so: [(),(),()] and pass to the function.
 
-🔁RETURNS: boolean
+🔠SYNTAX:` input_mult(db_name, table, list_of_tuples)`
 
-### 🔻db_pathfinder(database_name)
+🔁RETURNS:` boolean`
+
+### 🔻db_pathfinder
 return the path to a database if it exists.  the database name returned is the name with '.db' attached. like: example > example.db.
 the function will work without '.db' at the end of the database_name.
 
-🔁RETURNS: database_name, database_path
+🔠SYNTAX:` db_pathfinder(database_name)`
 
-### 🔻find_database_structure(database_name, table_name)
+🔁RETURNS:` database_name, database_path`
+
+### 🔻find_database_structure
 Return all database, tables, variables, and their data types in the form of a nested list.
 
-🔁RETURNS: structure_string
+🔠SYNTAX:` find_database_structure(database_name, table_name)`
 
-### 🔻generate_db_visualizer()
+🔁RETURNS:` structure_string`
+
+### 🔻generate_db_visualizer
 Return a printable variable showing a flow chart of all programmed databases, their tables, variables, and data types.
 
-🔁RETURNS: boolean, printable_string
+🔠SYNTAX:` generate_db_visualizer()`
 
-### 🔻poke_dbs(database_name, table)
+🔁RETURNS:` boolean, printable_string`
+
+### 🔻poke_dbs
 Search for a all databases, tables in a database, or variable-type sets in a table by leaving the table, or table and database_name variables in the function call as an empty string.
 
-🔁RETURNS: boolean, results
+🔠SYNTAX:` poke_dbs(database_name, table)`
 
-### 🔻poke_dbs_ui()
+🔁RETURNS:` boolean, results`
+
+### 🔻poke_dbs_ui
 Call a terminal based tool which enables easy searching without repeated function calls. Also provides additional information regarding table variables.
 
-🔁RETURNS: None
+🔠SYNTAX:` poke_dbs_ui()`
 
-### 🔻database_terminal(database_name)
+🔁RETURNS:` None`
+
+### 🔻database_terminal
 Call a terminal based tool which allows the entering of SQL commands individually or in succession using a command queue. Other uses are for fetching and exporting database information without writing and running code.
 
-🔁RETURNS: None
+🔠SYNTAX:` database_terminal(database_name)`
 
-### 🔻terminal_manager()
+🔁RETURNS:` None`
+
+### 🔻terminal_manager
 Call a terminal based tool which allows opening and closing database SQL terminals in all the CNDBL databases with a UI. a database selector menu for database_terminal().
 
-🔁RETURNS: None
+🔠SYNTAX:` terminal_manager()`
+
+🔁RETURNS:` None`
 
