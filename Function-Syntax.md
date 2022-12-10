@@ -58,7 +58,7 @@ refresh_database_structures()
 
 ### 🔻input_one
 input one tuple into a database table, tuple should contain an input for every variable in the database table.
-EXAMPLE: if inputting into a table with variables 'e1|e2|e3|e4' the tuple would be (str, str, str, str).
+EXAMPLE: if inputting into a table with variables 'v1|v2|v3|v4' the tuple would be (str, str, str, str).
 
 EXAMPLE:
 ```python
