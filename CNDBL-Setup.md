@@ -27,7 +27,7 @@ To create the database(s), you need variables, tables to store those variables, 
 | --- | --- | --- | --- | 
 |0|||| 
 
-### **Define Variable**
+### ➕**Define Variable**
 
 The key should be numbers counting up, the value of the key_value pair is a list with the variable name, and datatype as defined by [Sqlite](https://www.sqlite.org/datatype3.html)
 ```python
@@ -36,7 +36,7 @@ table_variables_dict = {1: ["name", "TEXT"],
 		        3: ["timestamp", "REAL"]}
 ```
 
-### **Define Table**
+### ➕**Define Table**
 
 Next, we use the key to the variables in creating our tables. each number in the key-value pair is a variable to put into the table.
 ```python
@@ -45,7 +45,7 @@ table_variable_keys = {'tdata': [1, 2, 3],
 ```
 ❗If there is an error with a table being created and syntax is not the issue, try changing the name. Some table names cannot be used when defining a table in Sqlite3
 
-### **Define Databases**
+### ➕**Define Databases**
 
 The databases are the easiest to create. once we have made variables and put them in the tables as number lists, we simply put whatever name we want for out database (followed by ".db") and insert the tables for said database in a list. If you would like more databases, simple create another tuple with a database and table list.
 ```python
@@ -58,7 +58,7 @@ db_and_table_list = [('general.db', ['tdata', 'tdata2']),
 ```
 ❗If there is an error with a table being created and syntax is not the issue, try changing the name. Some table names cannot be used when defining a table in Sqlite3
 
-### **Deploy Database**
+### ➕**Deploy Database**
 To deploy the database simple call the function `refresh_database_structure()` like so:
 ```
 refresh_database_structure()
