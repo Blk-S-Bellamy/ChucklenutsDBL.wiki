@@ -106,7 +106,7 @@ TABLE:
 
 🔁RETURNS:` boolean`
 
-### 🔻db_pathfinder !!WILL HAVE RETURN [0] BE A BOOLEAN SOON
+### 🔻db_findpath
 return the path to a database if it exists.  the database name returned is the name with '.db' attached. like: example > example.db.
 the function will work without '.db' at the end of the database_name.
 
@@ -115,7 +115,8 @@ EXAMPLE:
 # a database named general has been created with a table called tdata.
 
 # dbname checks and makes sure the input ends in ".db" and if not, adds ".db" and returns the name
-dbname, pathway = db_pathfinder('general')
+# t_f is if that database exists or not
+t_f, dbname, pathway = db_findpath('general')
 ```
 
 🔠SYNTAX:` db_pathfinder(database_name)`
