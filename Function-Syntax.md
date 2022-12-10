@@ -4,19 +4,22 @@ Thanks for using CNDBL, the following are the basics of using the program. Stick
 ## Function Types
 The CNDBL source code functions are always one of three types:
 
-1. **Core Function**
+1. __**Core Function**__
+
 These are the heart of CNDBL capabilities and are called by a user for everything from database creation to inputting information to a file. All of the core function can be found in the wiki.
 
 2. __**Secondary Function**__
+
 Although these can serve important roles, they are designed as small functions to outsource tasks off a core function. Most of these are specialized to helping a function to such a degree that their use case is limited and for this reason, secondary functions are not included in the user guide as callable functions.
 
 3. __**Tool Functions**__
+
 Small console programs launched with a single function. This allows remote access and data analysis through a fast, efficient method. Tools use core functions to operate but provide a UI with which to use them.
 
 ## __Functions__
 All of the current functions will be listed here. Any other not listed are not made for use by a user but instead secondary functions to accomplish important specific tasks.
 ```python
-# when using CN_DBL as an import, it is advisable to redefine the library as something simple. like so:
+# when using CNDBL as an import, it is advisable to redefine the library as something simple. like so:
 
 cn = cndbl
 
@@ -24,7 +27,7 @@ cn = cndbl
 
 
 ### 🔻program_info
-Print to the CN_DBL the program information to the console/terminal
+Print the CNDBL the program information to the console/terminal
 
 EXAMPLE:
 ```python
