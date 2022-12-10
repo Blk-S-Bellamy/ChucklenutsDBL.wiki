@@ -1,6 +1,6 @@
 ## **What is Sqlite3?**
 
-NOTE: This wiki page is composed mostly of segments from [Sqlite3 documentation](https://docs.python.org/3/library/sqlite3.html) and all paragraphs containing quoted content will be sourced at the end of the paragraph. All credit for these goes to the respective authors.
+NOTE: This wiki page is composed mostly of segments from [Sqlite3 documentation](https://docs.python.org/3/library/sqlite3.html) and all paragraphs containing quoted content will be sourced at the end of the paragraph. All credit for these goes to the respective authors. For help with queries, read through the documentation [here](https://www.tutorialspoint.com/sqlite/index.htm)
 
 SQLite is a C library that provides a lightweight disk-based database that doesn’t require a separate server process and allows accessing the database using a nonstandard variant of the SQL query language. Some applications can use SQLite for internal data storage. It’s also possible to prototype an application using SQLite and then port the code to a larger database such as PostgreSQL or Oracle.[[0]](https://docs.python.org/3/library/sqlite3.html)
 
@@ -41,11 +41,11 @@ cur.execute("CREATE TABLE testing(data1 TEXT, data2 TEXT, timestamp REAL)")
 
 Our table would look like this:
 
-|data1|data2|timestamp|
-| --- | --- | --- |
-|   |   |   |
-|   |   |   |
-|   |   |   |
+|(rowid)|data1|data2|timestamp|
+| --- | --- | --- | --- |
+|0|   |   |   |
+|1|   |   |   |
+|2|   |   |   |
 
 The `testing` is the table name and the tuple `(data1 TEXT, data1 TEXT, timestamp REAL)` contains sets consisting of a variable to put in the table, and that variables datatype. It is of note that you ___can___ leave out the datatype ("TEXT" and "REAL" in this case) due to Sqlite's "flexible type" feature ___however, it is good practice to include these___,
 
@@ -124,6 +124,8 @@ AFTER
 |0||||
 |1|steve|UK|1670650011|
 |2|   |   |   |
+
+This is just an example of the most basic Sqlite and it is important to research the other syntax useful to managing a database. One good source for queries is [here](https://www.tutorialspoint.com/sqlite/index.htm)
 
 ## **Conclusion**
 This was a very basic tutorial on the simplest of tasks in Sqlite, in order to use CNDBL, simply use this basic knowledge and apply it to functions, for example: 
