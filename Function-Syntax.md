@@ -2,18 +2,18 @@
 Thanks for using CNDBL, the following are the basics of using the program. Sticking to common sense is all that is needed to utilize the useful functions and for that reason, A lot of errors can be avoided simply by thinking about what one is doing.
 
 ## Function Usage
-The CNDBL the source code are always one of three types:
+The CNDBL source code functions are always one of three types:
 
-1. Core Function
+1. **Core Function**
 These are the heart of CNDBL capabilities and are called by a user for everything from database creation to inputting information to a file. All of the core function can be found in the wiki.
 
-2. Secondary Function
+2. __**Secondary Function**__
 Although these can serve important roles, they are designed as small functions to outsource tasks off a core function. Most of these are specialized to helping a function to such a degree that their use case is limited and for this reason, secondary functions are not included in the user guide as callable functions.
 
-3. Tool Functions
+3. __**Tool Functions**__
 Small console programs launched with a single function. This allows remote access and data analysis through a fast, efficient method. Tools use core functions to operate but provide a UI with which to use them.
 
-## Functions
+## __Functions__
 All of the current functions will be listed here. Any other not listed are not made for use by a user but instead secondary functions to accomplish important specific tasks.
 
 ### 🔻program_info
