@@ -15,10 +15,21 @@ Small console programs launched with a single function. This allows remote acces
 
 ## __Functions__
 All of the current functions will be listed here. Any other not listed are not made for use by a user but instead secondary functions to accomplish important specific tasks.
+```python
+# when using CN_DBL as an import, it is advisable to redefine the library as something simple. like so:
+
+cn = cndbl
+
+```
+
 
 ### 🔻program_info
-Print to the console the program information.
+Print to the CN_DBL the program information to the console/terminal
 
+EXAMPLE:
+```python
+program_info()
+```
 🔠SYNTAX:` program_info()`
 
 🔁RETURNS:` None`
@@ -26,6 +37,10 @@ Print to the console the program information.
 ### 🔻setup
 Print setup information to the console screen.
 
+EXAMPLE:
+```python
+setup()
+```
 🔠SYNTAX:` setup()`
 
 🔁RETURNS:` None`
@@ -33,6 +48,10 @@ Print setup information to the console screen.
 ### 🔻refresh_database_structures
 All database structures defined in the setup will be created if they do not already exist.
 
+EXAMPLE:
+```python
+refresh_database_structures()
+```
 🔠SYNTAX:` refresh_database_structures()`
 
 🔁RETURNS:` None`
@@ -41,20 +60,44 @@ All database structures defined in the setup will be created if they do not alre
 input one tuple into a database table, tuple should contain an input for every variable in the database table.
 EXAMPLE: if inputting into a table with variables 'e1|e2|e3|e4' the tuple would be (str, str, str, str).
 
+EXAMPLE:
+```python
+# a database named general has been created with a table called tdata. 
+# the variables in tdata are, `|name, TEXT|place, TEXT|timestamp, REAL|`
+
+tuple_ = ('bob', 'US', 1670650011)
+
+insert_one('general', 'tdata', tuple_)
+```
+TABLE:
+|(rowid)|name|place|timestamp|
+| --- | --- | --- | --- |
+|0|bob|US|1670650011|
+|1||||
+
 🔠SYNTAX:` input_one(db_name, table, insert_tuple) `
 
 🔁RETURNS:` boolean`
 
 ### 🔻input_mult
-insert a list of tuples into a database table. Tuples should contain an input for every variable in the database table.
-EXAMPLE: if inputting into a table with variables '|e1|e2|e3|e4|' the tuple would be (str, str, str, str). After constructing all tuples, simply put them into a list like so: [(),(),()] and pass to the function.
+insert a list of tuples into a database table. Tuples should contain an input for every variable in the database table. if inputting into a table with variables '|v1|v2|v3|v4|' the tuple would be (str, str, str, str). After constructing all tuples, simply put them into a list like so: [(),(),()] and pass to the function.
 
+EXAMPLE: 
 ```python
-# Using CNDBL insert_mult function:
+# a database named general has been created with a table called tdata. 
+# the variables in tdata are, `|name, TEXT|place, TEXT|timestamp, REAL|`
+
 tuple_list = [('bob', 'US', 1670650011), ('steve', 'UK', 1670650011)]
 
 insert_mult('database_name', 'table', tuple_list)
 ```
+
+TABLE:
+|(rowid)|name|place|timestamp|
+| --- | --- | --- | --- |
+|0|bob|US|1670650011|
+|1|steve|UK|1670650011|
+|2||||
 
 🔠SYNTAX:` input_mult(db_name, table, list_of_tuples)`
 
