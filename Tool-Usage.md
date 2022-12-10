@@ -1,1 +1,2 @@
-a
+## **Database Terminal**
+The database terminal can be used to interact with a previously made database in a terminal application. The function is searching the database structure to find tables, databases, and variables with their datatype. https://imgur.com/CkNzmm6
