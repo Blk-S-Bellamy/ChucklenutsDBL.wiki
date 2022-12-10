@@ -72,6 +72,9 @@ cur.execute('INSERT INTO testing(data1, data2, timestamp) VALUES(?, ?, ?)' (inpu
 tuple_list = [('bob', 'US', 1670650011), ('steve', 'UK', 1670650011)]
 
 cur.executemany('INSERT INTO testing(data1, data2, timestamp) VALUES(?, ?, ?)', tuple_list
+
+# commit changes to the database
+conn.commit()
 ```
 
 **After of of the first two functions, the table would look like this:**
@@ -100,5 +103,26 @@ print(res)
 Assuming we input both data tuples from the previous section, the `SELECT *` simple means `SELECT ALL` and will return everything in that table. the printed result would look like this:
 ```python
 [('bob', 'US', 1670650011), ('steve', 'UK', 1670650011)]
+```
+
+## **Consclusion**
+This was a very basic tutorial on the simplest of tasks in Sqlite, in order to use CNDBL, simple use this basic knowledge and apply it to functions, for example:
+
+```python
+# A command to input a list of tuples into a database table
+
+# normal way 
+import sqlite3 
+conn = sqlite3.connect(Pathway)
+c = conn.cursor()
+
+tuple_list = [('bob', 'US', 1670650011), ('steve', 'UK', 1670650011)]
+cur.executemany('INSERT INTO testing(data1, data2, timestamp) VALUES(?, ?, ?)', tuple_list
+conn.commit()
+
+# Using CNDBL insert_mult function:
+tuple_list = [('bob', 'US', 1670650011), ('steve', 'UK', 1670650011)]
+
+insert_mult('database_name', 'table', tuple_list)
 ```
 
