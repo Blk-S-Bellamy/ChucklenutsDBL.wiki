@@ -1,7 +1,7 @@
 # Welcome
 Thanks for using CNDBL, the following are the basics of using the program. Sticking to common sense is all that is needed to utilize the useful functions and for that reason, A lot of errors can be avoided simply by thinking about what one is doing.
 
-## Function Usage
+## Function Types
 The CNDBL source code functions are always one of three types:
 
 1. **Core Function**
