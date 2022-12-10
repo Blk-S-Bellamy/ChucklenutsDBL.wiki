@@ -36,5 +36,32 @@ cur = con.cursor()
 Now that we have created a database and started a cursor in that database, the next step is to create a table in that db. We can do this using the `CREATE TABLE` command like so:
 
 ```python
-cur.execute("CREATE TABLE testing(data1, data1, timestamp)")
+cur.execute("CREATE TABLE testing(data1 TEXT, data2 TEXT, timestamp REAL)")
+```
+
+Our table would look like this:
+
+|data1|data2|timestamp|
+| --- | --- | --- |
+|   |   |   |
+|   |   |   |
+|   |   |   |
+
+The `testing` is the table name and the tuple `(data1 TEXT, data1 TEXT, timestamp REAL)` contains sets consisting of a variable to put in the table, and that variables datatype. It is of note that you ___can___ leave out the datatype ("TEXT" and "REAL" in this case) due to Sqlite's "flexible type" feature ___however, it is good practice to include these___,
+
+## **Insert Data**
+A simple insert statement requires a connection to a database be made and a cursor opened before using the following:
+
+**Non-Dynamic** [[0]](https://docs.python.org/3/library/sqlite3.html)
+```Python
+cur.execute('''
+    INSERT INTO testing VALUES
+        ('bob', US, 1670650011),
+        ('steve', UK, 1670650011)
+""")
+```
+
+Dynamic Data
+```python
+cur.execute('INSERT INTO testing(data1, data2, timestamp) VALUES(?, ?, ?)' (input1, input2, time) 
 ```
