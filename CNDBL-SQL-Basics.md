@@ -106,7 +106,7 @@ Assuming we input both data tuples from the previous section, the `SELECT *` sim
 ```
 
 ## **Consclusion**
-This was a very basic tutorial on the simplest of tasks in Sqlite, in order to use CNDBL, simple use this basic knowledge and apply it to functions, for example:
+This was a very basic tutorial on the simplest of tasks in Sqlite, in order to use CNDBL, simply use this basic knowledge and apply it to functions, for example:
 
 ```python
 # A command to input a list of tuples into a database table
