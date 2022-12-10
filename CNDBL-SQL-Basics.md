@@ -89,11 +89,16 @@ cur.executemany('INSERT INTO testing(data1, data2, timestamp) VALUES(?, ?, ?)', 
 |   |   |   |
 
 ## **Select Data**
-Once we have inserted data into our created database, we can fetch it using a query and then define the results as a variable using `res.fetchall`
-assign the result to res, and call [res.fetchone()](https://docs.python.org/3/library/sqlite3.html#sqlite3.Cursor.fetchone) to fetch the resulting row
+Once we have inserted data into our created database, we can fetch it using a query and then define the results as a variable using `res.fetchall`. Now we assign the result to res, and call res.fetchall to fetch the resulting rows
 
 ```python
 res = cur.execute("SELECT * FROM testing")
 res.fetchall()
+print(res)
+```
+
+Assuming we input both data tuples from the previous section, the `SELECT *` simple means `SELECT ALL` and will return everything in that table. the printed result would look like this:
+```python
+[('bob', 'US', 1670650011), ('steve', 'UK', 1670650011)]
 ```
 
