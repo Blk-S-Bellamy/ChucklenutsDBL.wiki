@@ -123,6 +123,6 @@ conn.commit()
 # Using CNDBL insert_mult function:
 tuple_list = [('bob', 'US', 1670650011), ('steve', 'UK', 1670650011)]
 
-insert_mult('database_name', 'table', tuple_list)
+insert_mult('database_name', 'testing', tuple_list)
 ```
 
