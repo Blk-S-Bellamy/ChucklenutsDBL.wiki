@@ -106,8 +106,38 @@ TABLE:
 
 🔁RETURNS:` boolean`
 
+### 🔻db_sel()
+Select data from a database and return the result. The input can be a list of query or a single query in the form of a string, the function will detect whichever is passed. If the function failed, a False will be returned but if commands go through, a True will be returned.
+
+```python
+# selecting with a single command from a database "general.db" and table "sessions"
+results1 = db_sel('general', 'SELECT * FROM SESSIONS')
+
+# selecting with a list of commands from a database "general.db" and table "sessions"
+commands = ['SELECT * FROM SESSIONS', 'SELECT name FROM SESSIONS LIMIT 3']
+results2 = db_sel('general', commands)
+```
+🔠SYNTAX:` db_sel(database_name, query_string)` OR `db_sel(database_name, query_list)`
+
+🔁RETURNS:` boolean, results`
+
+### 🔻db_ex()
+Execute a command in a database or list of commands. The input can be a list of commands or a single command in the form of a string, the function will detect whichever is passed. If the function failed, a False will be returned but if commands go through, a True will be returned.
+
+```python
+# executing a single command in a database "general.db" with a table "sessions"
+db_ex('general', 'DELETE FROM sessions')
+
+# executing a list of commands in a database "general.db" with a table "sessions"
+commands = ['DELETE FROM SESSIONS', 'DROP TABLE sessions']
+db_ex('general', commands)
+```
+🔠SYNTAX:` db_ex(database_name, command_string)` OR `db_ex(database_name, command_list)`
+
+🔁RETURNS:` boolean`
+
 ### 🔻db_findpath
-return the path to a database if it exists.  the database name returned is the name with '.db' attached. Example: 'testing' >returns> 'testing.db'. The function will work without '.db' at the end of the database_name.
+Return the path to a database if it exists.  the database name returned is the name with '.db' attached. Example: 'testing' >returns> 'testing.db'. The function will work without '.db' at the end of the database_name.
 
 EXAMPLE:
 ```python
