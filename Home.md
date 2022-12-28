@@ -8,17 +8,3 @@ To browse and edit with a GUI, the recommended application is DB Browser. To ins
 **DB Browser**
 
 <img src="https://i.imgur.com/cRhHidb.png" width="720px" align="center">
-
-## **TABLE OF CONTENTS**
-
-* Function Usage
-  * Dependencies
-  * Features
-* Initial Setup
-  * Initial Structure
-  * Variables
-  * Tables
-  * Databases
-* Tool Usage
-  * Functions
-  * Command Line Applications
