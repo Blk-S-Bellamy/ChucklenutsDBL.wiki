@@ -24,7 +24,7 @@ import cndbl
 
 cn = cndbl
 
-# to call a function, just ass a '.' and the function name:
+# to call a function, just add a '.' and the function name:
 cn.program_info() 
 
 
