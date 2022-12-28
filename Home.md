@@ -3,7 +3,7 @@
 
 In order to utilize this database fully, it is advisable to read function documentation and achieve a rudimentary understanding of sqlite3 syntax either through the documentation [here](https://docs.python.org/3/library/sqlite3.html), or by reading the CNDBL wiki page 'CNDBL SQL Basics'. Although the main functions are simplified and refined for fast interfacing with multiple databases at once, the databases created can be accessed and interacted with using the Sqlite3 library.
 
-To browse and edit with a GUI, the recommended application is DB Browser. To install on Linux, or windows, follow the instructions [here](https://sqlitebrowser.org/dl/)
+To browse and edit with a GUI, the recommended application is DB Browser. To install on Linux, Mac, or Windows, follow the instructions [here](https://sqlitebrowser.org/dl/)
 
 **DB Browser**
 
