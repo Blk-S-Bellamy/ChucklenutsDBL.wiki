@@ -20,8 +20,13 @@ Small console programs launched with a single function. This allows remote acces
 All of the current functions will be listed here. Any other not listed are not made for use by a user but instead secondary functions to accomplish important specific tasks.
 ```python
 # when using CNDBL as an import, it is advisable to redefine the library as something simple. like so:
+import cndbl
 
 cn = cndbl
+
+# to call a function, just ass a '.' and the function name:
+cn.program_info() 
+
 
 ```
 
