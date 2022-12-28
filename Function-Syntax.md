@@ -106,7 +106,7 @@ TABLE:
 
 🔁RETURNS:` boolean`
 
-### 🔻db_sel()
+### 🔻db_sel
 Select data from a database and return the result. The input can be a list of query or a single query in the form of a string, the function will detect whichever is passed. If the function failed, a False will be returned but if commands go through, a True will be returned.
 
 ```python
@@ -121,7 +121,7 @@ results2 = db_sel('general', commands)
 
 🔁RETURNS:` boolean, results`
 
-### 🔻db_ex()
+### 🔻db_ex
 Execute a command in a database or list of commands. The input can be a list of commands or a single command in the form of a string, the function will detect whichever is passed. If the function failed, a False will be returned but if commands go through, a True will be returned.
 
 ```python
