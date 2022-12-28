@@ -195,7 +195,7 @@ t_f, var = poke_dbs('general', 'tdata')
 
 # a user input can be confirmed to be a real database through using the return boolean to loop until the database can be found
 confirmed = False
-while not confirmed
+while not confirmed:
     dbi = input('Please type the name of a database')
     t_f, database = poke_dbs(dbi, '')
 
