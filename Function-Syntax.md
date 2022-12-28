@@ -198,8 +198,9 @@ confirmed = False
 while not confirmed:
     dbi = input('Please type the name of a database')
     t_f, database = poke_dbs(dbi, '')
-
-    if t_f is False:
+    
+    # check to make sure the user input something and it corresponds with a database
+    if t_f is False or dbi == '':
         pass
     else:
         confirmed = True
