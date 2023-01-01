@@ -64,6 +64,29 @@ refresh_database_structures()
 
 🔁RETURNS:` None`
 
+### 🔻in_tuple
+Will use input tuples with lists or a mix of lists and variables to generate tuples.
+
+EXAMPLE: 
+```python
+# generate a list of tuples using all lists
+list1 = [1, 2, 3]
+list2 = ["a", "b", "c"]
+tuples = in_tuple((list1, list2))
+# this would generate:
+[(1, "a"), (2, "b"), (3, "c")]
+
+# Generating using a mix:
+list1 = [1, 2, 3]
+tuples = in_tuple((list1, "CNDBL"))
+# this would generate:
+[(1, "CNDBL"), (2, "CNDBL"), (3, "CNDBL")]
+```
+
+🔠SYNTAX:` in_tuple(variable_list)`
+
+🔁RETURNS:` tuple_list`
+
 ### 🔻input_one
 input one tuple into a database table, tuple should contain an input for every variable in the database table.
 EXAMPLE: if inputting into a table with variables 'v1|v2|v3|v4' the tuple would be (str, str, str, str).
@@ -152,25 +175,26 @@ TABLE: (figure 1, database:"employees.db", table:"information")
 |1|steve|UK|1670650011|
 |2||||
 
-The database name and table name are self explanatory. The insert tuple is a tuple with the variable to be inserted into the table. It must have the same number of variables/lists as the table. __There are two ways of submitting this, the multiple and single method__
+The database name and table name are self explanatory. The insert tuple is a tuple with the variables to be inserted into the table. It must have the same number of variables as the table. For example: figure 1 would need a tuple with 3 total variable OR list OR a mix (var, var, var) OR (var, list, var) OR (list, list, list)
 
-SINGLE: A user can simply use a tuple with all the values to be input in it and the function will check against the database and either submit the data or not depending on it's presence in the database. Examples in code block
-E: ("bob", "US", 1670650011)
+**Tuple with no Lists**
+* A user can simply use a tuple with all the values to be input in it and the function will check against the database and either submit the data or not depending on it's presence in the database. For example: ("bob", "US", 1670650011) contains all static variables.
 
-MULTIPLE: A user can have a list or lists in place of a variable in the tuple. This will allow a user to submit vast amounts of data without converting to tuples first. The lists will be used to make as many tuples as the list is long and the static variable(s) passed will be the same in all the tuples when they are compared and submitted or rejected. Examples in code block
-E: ("bob", list, list)
+**Tuple with Lists**
+* A user can have a list or lists in place of a variable in the tuple. This will allow a user to submit vast amounts of data without converting to tuples first. The lists will be used to make as many tuples as the list or lists are long and the static variable(s) passed will be the same in all the tuples when they are compared and submitted or rejected. For example: ("bob", list, 1670650011) and list = ["US", "UK"] would create ("bob", "US", 1670650011) and ("bob", "UK", 1670650011). One can replace all static variables with lists as long as the lists are the same length.
 
-The conditions_index is a list with the index of all the variables which should be searched in the table before submitting each item. in the above table, if using a SINGLE input tuple, >>("bob", "US", 1670650011)<<< a conditions_index with [0, 1, 2] would only input the tuple into the database if "bob", "US", and 1670650011 were not in the database already as a row. One can also use a range, for instance using ["0:2"] with the same tuple would have the same outcome.
-If using a MULTIPLE input tuple, the same method works. For each and every tuple to be submitted, generated or not, the provided conditions index of each tuple will be searched to make sure it is not already in the database before submitting.
+**conditions_index**
+* A list containing the indexes of the insert tuple variables a user wants to be checked before submitting the data tuple to the database. For example: if submitting a single tuple: ("bob", "US", 1670650011) using [0, 1, 2] OR a range ["0:2"] will search the database for a row containing all three tuple variables and will only submit the tuple to the database if one does not exist.
+
+* If using lists in an insert tuple, the same applies. For example: if a tuple with ("bob", list, 1670650011) and condition list [0, 1, 2] is used, the list will be used to generate as many tuples as there are items in the list and each tuple will then be treated the same way.
 
 
 EXAMPLE:
-For the sake of an example, let's say that the table we are inserting into has the data from figure 1. the database name is this case will be "employees.db" and the table name is "information".
 ```python
 # submitting data using a single tuple
 # because a row with "bob", "US" and 1670650011 already exists in our table (figure 1) it would not be input into the database
-# one could also use the following conditions_index for the same result: ["0:2"], [0, "1:2"]
 cond_input("employees", "information", ("bob", "US", 1670650011), [0, 1, 2])
+# one could also use the following conditions_index for the same result: ["0:2"], [0, "1:2"]
 
 # submitting data using data lists and static variables
 names = ["bob", "tom"]
@@ -180,7 +204,7 @@ cond_input("employees", "information", (names, countries, 1670650011), ["0:2"])
 # the following tuples would be generated and then index 0 through 2 would be searched to see if all appear in a single row before submitting
 ("bob", "US", 1670650011)
 ("tom", "UK", 1640610020)
-# only "tom" would be added to the database because there is no row matching the selected condition of 0:2
+# only "tom" would be added to the database because there is no row matching the selected condition of 0:2 (figure 1)
 
 ```
 🔠SYNTAX:` cond_input(database_name, table_name, insert_tuple, conditions_index)`
