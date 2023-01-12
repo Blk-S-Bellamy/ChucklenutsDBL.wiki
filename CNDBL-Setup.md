@@ -59,8 +59,10 @@ db_and_table_list = [('general.db', ['tdata', 'tdata2']),
 ❗If there is an error with a table being created and syntax is not the issue, try changing the name. Some table names cannot be used when defining a table in Sqlite3
 
 ### ➕**Deploy Database**
-To deploy the database simple call the function `refresh_database_structure()` like so:
+To deploy the database simply call the function `refresh_database_structure()` like so:
 ```
 refresh_database_structure()
+# OR use function alias like so:
+rds()
 ```
 This will create tables, and databases if they do not already exist but will not overwrite or lose any data if the structures are already there. This means you have created your database! now would be a good time to look over the 'functions' wiki page to learn what already exists to help you. REMEMBER: All databases created can be interacted with normally using sqlite3 for python. This means if you want to use or program your own functions it is easy!
