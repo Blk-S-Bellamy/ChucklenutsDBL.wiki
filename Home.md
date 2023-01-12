@@ -1,5 +1,6 @@
 ## **Welcome to the Chucklenuts_DBL Documentation**
 
+__Dependencies of CNDBL include [Python 10](https://www.python.org/downloads/) or higher, and a [Windows 10](https://www.microsoft.com/en-us/software-download/windows10) or [Linux OS.](https://en.wikipedia.org/wiki/List_of_Linux_distributions)__
 
 In order to utilize this database fully, it is advisable to read function documentation and achieve a rudimentary understanding of sqlite3 syntax either through the documentation [here](https://docs.python.org/3/library/sqlite3.html), or by reading the CNDBL wiki page 'CNDBL SQL Basics'. Although the main functions are simplified and refined for fast interfacing with multiple databases at once, the databases created can be accessed and interacted with using the Sqlite3 library.
 
