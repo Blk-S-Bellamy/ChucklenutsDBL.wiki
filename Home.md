@@ -1,4 +1,5 @@
 ## **Welcome to the Chucklenuts_DBL Documentation**
+<img src="https://i.imgur.com/vrASZMW.jpg" width="500px" align="center">
 
 __Dependencies of CNDBL include [Python 10](https://www.python.org/downloads/) or higher, and a [Windows 10](https://www.microsoft.com/en-us/software-download/windows10) or [Linux OS.](https://en.wikipedia.org/wiki/List_of_Linux_distributions)__
 
