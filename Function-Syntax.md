@@ -2,17 +2,13 @@
 Thanks for using CNDBL, the following are the basics of using the program. Sticking to common sense is all that is needed to utilize the useful functions and for that reason, A lot of errors can be avoided simply by thinking about what one is doing.
 
 ## Function Types
-The CNDBL source code functions are always one of three types:
+The CNDBL source code functions are always one of two types:
 
 1. __**Core Function**__
 
 These are the heart of CNDBL capabilities and are called by a user for everything from database creation to inputting information to a file. All of the core function can be found in the wiki.
 
-2. __**Secondary Function**__
-
-Although these can serve important roles, they are designed as small functions to outsource tasks off a core function. Most of these are specialized to helping a function to such a degree that their use case is limited and for this reason, secondary functions are not included in the user guide as callable functions.
-
-3. __**Tool Functions**__
+2. __**Tool Functions**__
 
 Small console programs launched with a single function. This allows remote access and data analysis through a fast, efficient method. Tools use core functions to operate but provide a UI with which to use them.
 
@@ -20,12 +16,10 @@ Small console programs launched with a single function. This allows remote acces
 All of the current functions will be listed here. Any other not listed are not made for use by a user but instead secondary functions to accomplish important specific tasks.
 ```python
 # when using CNDBL as an import, it is advisable to redefine the library as something simple. like so:
-import cndbl
-
-cn = cndbl
+import cndbl as cn
 
 # to call a function, just add a '.' and the function name:
-cn.program_info() 
+cn.program_info()
 
 
 ```
@@ -42,17 +36,6 @@ program_info()
 
 🔁RETURNS:` None`
 
-### 🔻setup
-Print setup information to the console screen.
-
-EXAMPLE:
-```python
-setup()
-```
-🔠SYNTAX:` setup()`
-
-🔁RETURNS:` None`
-
 ### 🔻refresh_database_structures
 All database structures defined in the setup will be created if they do not already exist.
 
@@ -63,6 +46,39 @@ refresh_database_structures()
 🔠SYNTAX:` refresh_database_structures()`
 
 🔁RETURNS:` None`
+
+### 🔻serialize
+pass a tuple or a list of tuples to [serialize](https://docs.python.org/3/library/json.html) Python objects for storage in text mediums.
+Passed data should be in tuples or lists like so: ("data", [1, 2, 3, 4], 0) OR in list form: [("data", ["a", "b", "c", "d"], 0), ("data2", [1, 2, 3, 4], 1)]
+
+EXAMPLE:
+```python
+# single tuple
+json_string = serialize(("data", [1, 2, 3, 4], 0))
+
+# list of tuples
+data = [("data", ["a", "b", "c", "d"], 0), ("data2", [1, 2, 3, 4], 1)]
+json_string = serialize(data)
+```
+🔠SYNTAX:` serialize(tuple/list_of_tuple)`
+
+🔁RETURNS:` serialized_input(s)` (list or tuple form)
+
+### 🔻deserialize
+pass a tuple or a list of tuples to [deserialize](https://docs.python.org/3/library/json.html) Python objects to their original form.
+Passed data should be in tuples or lists like so: ("data", "[1, 2, 3, 4]", 0) OR in list form: [("data", """["a", "b", "c", "d"]""", 0), ("data2", "[1, 2, 3, 4]", 1)]
+
+EXAMPLE:
+```python
+# single tuple
+
+original_tuple = deserialize(("data", "[1, 2, 3, 4]", 0))
+
+# list of tuples
+data = [("data", """["a", "b", "c", "d"]""", 0), ("data2", "[1, 2, 3, 4]", 1)]
+original_tuple = deserialize(data)
+```
+🔠SYNTAX:` deserialize(tuple/list_of_tuple)`
 
 ### 🔻in_tuple
 Will use input tuples with lists or a mix of lists and variables to generate tuples.
@@ -164,50 +180,54 @@ db_ex('general', commands)
 
 🔁RETURNS:` boolean`
 
+### 🔻pop_stored
+pass a tuple or a list of tuples to remove those already in a database table.
+Pass a tuple or tuples with the same number of variables as the table to be compared. The conditions list is a list with the index(es) of the submitted tuple(s) to be compared to the database entries.
+
+EXAMPLE:
+```python
+# single tuple
+non_dupes = pop_stored(database, table, ("data", 0, "test"), [0, 1, 2])
+# a range could also be used for conditions like so: ["0:2"]
+
+# list of tuples
+data = [("data", 0, "test"), ("stuff", 1, "things")]
+```
+🔠SYNTAX:` pop_stored()` OR `ps()`
+
+🔁RETURNS:` unique_tuples`
+
 ### 🔻cond_input()
-(Added V-0.2)
-Allows data to be submitted only if it is not already in the database. Function can be used to submit data in list form or in single tuple form. Custom errors will assist in any syntax errors a user may write.
+Used with a tuple or list of tuples to submit entries not already in a table into the table. The index(s) checked against the database can be custom, giving versatility to submission commands.
 
 TABLE: (figure 1, database:"employees.db", table:"information")
 |(rowid)|name|place|timestamp|
 | --- | --- | --- | --- |
-|0|bob|US|1670650011|
-|1|steve|UK|1670650011|
+|0|bob|US|16|
+|1|steve|UK|22|
 |2||||
 
 The database name and table name are self explanatory. The insert tuple is a tuple with the variables to be inserted into the table. It must have the same number of variables as the table. For example: figure 1 would need a tuple with 3 total variable OR list OR a mix (var, var, var) OR (var, list, var) OR (list, list, list)
 
-**Tuple with no Lists**
-* A user can simply use a tuple with all the values to be input in it and the function will check against the database and either submit the data or not depending on it's presence in the database. For example: ("bob", "US", 1670650011) contains all static variables.
-
-**Tuple with Lists**
-* A user can have a list or lists in place of a variable in the tuple. This will allow a user to submit vast amounts of data without converting to tuples first. The lists will be used to make as many tuples as the list or lists are long and the static variable(s) passed will be the same in all the tuples when they are compared and submitted or rejected. For example: ("bob", list, 1670650011) and list = ["US", "UK"] would create ("bob", "US", 1670650011) and ("bob", "UK", 1670650011). One can replace all static variables with lists as long as the lists are the same length.
 
 **conditions_index**
-* A list containing the indexes of the insert tuple variables a user wants to be checked before submitting the data tuple to the database. For example: if submitting a single tuple: ("bob", "US", 1670650011) using [0, 1, 2] OR a range ["0:2"] will search the database for a row containing all three tuple variables and will only submit the tuple to the database if one does not exist.
-
-* If using lists in an insert tuple, the same applies. For example: if a tuple with ("bob", list, 1670650011) and condition list [0, 1, 2] is used, the list will be used to generate as many tuples as there are items in the list and each tuple will then be treated the same way.
-
+* A list containing the indexes of the insert tuple variables a user wants to be checked before submitting the data tuple to the database. For example: if submitting a single tuple: ("bob", "US", 16) using [0, 1, 2] OR a range ["0:2"] will search the database for a row containing all three tuple variables and will only submit the tuple to the database if one does not exist. However, one can also use any combination like [1, 0] which would submit the tuple(s) only if "bob" and "US" were not in the table.
 
 EXAMPLE:
 ```python
 # submitting data using a single tuple
-# because a row with "bob", "US" and 1670650011 already exists in our table (figure 1) it would not be input into the database
-cond_input("employees", "information", ("bob", "US", 1670650011), [0, 1, 2])
+# because a row with "bob", "US" and 16 already exists in our table (figure 1) it would not be input into the database
+cond_input("employees", "information", ("bob", "US", 16), [0, 1, 2])
 # one could also use the following conditions_index for the same result: ["0:2"], [0, "1:2"]
 
-# submitting data using data lists and static variables
-names = ["bob", "tom"]
-countries = ["US", "UK"]
-cond_input("employees", "information", (names, countries, 1670650011), ["0:2"])
+# submitting data using a list of tuples.
+data = [("bob", "US", 16), ("tom", "UK", 22)]
+cond_input("employees", "information", data, ["0:2"])
 
-# the following tuples would be generated and then index 0 through 2 would be searched to see if all appear in a single row before submitting
-("bob", "US", 1670650011)
-("tom", "UK", 1640610020)
 # only "tom" would be added to the database because there is no row matching the selected condition of 0:2 (figure 1)
 
 ```
-🔠SYNTAX:` cond_input(database_name, table_name, insert_tuple, conditions_index)`
+🔠SYNTAX:` cond_input(database_name, table_name, insert_tuple/list_of_tuple, conditions_index)`
 
 🔁RETURNS:` None`
 
@@ -216,7 +236,7 @@ Return the path to a database if it exists.  the database name returned is the n
 
 EXAMPLE:
 ```python
-# a database named general has been created with a table called tdata.
+# a database named general has been created with a table called tdata
 
 # dbname checks and makes sure the input ends in ".db" and if not, adds ".db" and returns the name
 # t_f is if that database exists or not
