@@ -56,9 +56,13 @@ EXAMPLE:
 # single tuple
 json_string = serialize(("data", [1, 2, 3, 4], 0))
 
+# returns: ('data', '[1, 2, 3, 4]', 0)
+
 # list of tuples
 data = [("data", ["a", "b", "c", "d"], 0), ("data2", [1, 2, 3, 4], 1)]
 json_string = serialize(data)
+
+# returns: [('data', '["a", "b", "c", "d"]', 0), ('data2', '[1, 2, 3, 4]', 1)]
 ```
 🔠SYNTAX:` serialize(tuple/list_of_tuple)`
 
@@ -74,9 +78,13 @@ EXAMPLE:
 
 original_tuple = deserialize(("data", "[1, 2, 3, 4]", 0))
 
+# returns: ("data", "[1, 2, 3, 4]", 0)
+
 # list of tuples
 data = [("data", """["a", "b", "c", "d"]""", 0), ("data2", "[1, 2, 3, 4]", 1)]
 original_tuple = deserialize(data)
+
+# returns: [('data', ['a', 'b', 'c', 'd'], 0), ('data2', [1, 2, 3, 4], 1)]
 ```
 🔠SYNTAX:` deserialize(tuple/list_of_tuple)`
 
