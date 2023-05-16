@@ -9,7 +9,7 @@ custom_databases = {'general.db': ['tdata', 'adata']}
 # tables and their variable names in a dictionary
 custom_tables = {'tdata': ["name", "place", "timestamp"]}
 
-# contained is variables and their data type in accordance with sqlite3 datatype format. these can be called in creation of tables as references for their variables
+# contained is variables and their data type in accordance with python datatype format. these can be called in creation of tables as references for their variables
 custom_vars = {"name": "str",
                "place": "str",
                "timestamp": "int"}
@@ -30,7 +30,7 @@ To create the database(s), you need variables, tables to store those variables, 
 
 ### ➕**Define Variable**
 
-The key should be numbers counting up, the value of the key_value pair is a list with the variable name, and datatype as defined by [Sqlite](https://www.sqlite.org/datatype3.html)
+The key is the name of a variable you want to create, the value what datatype you would like to store.
 ```python
 custom_vars = {"name": "str",
                "place": "str",
@@ -39,7 +39,7 @@ custom_vars = {"name": "str",
 
 ### ➕**Define Table**
 
-Next, we use the key to the variables in creating our tables. each number in the key-value pair is a variable to put into the table.
+Next, we use the key to the variables in creating our tables. the key is the table and the list contains all the variables we want in that particular table.
 ```python
 custom_tables = {'tdata': ["name", "place", "timestamp"],
                  'adata': ["name", "place", "timestamp"]}
@@ -48,7 +48,8 @@ custom_tables = {'tdata': ["name", "place", "timestamp"],
 
 ### ➕**Define Databases**
 
-The databases are the easiest to create. once we have made variables and put them in the tables as number lists, we simply put whatever name we want for out database (followed by ".db") and insert the tables for said database in a list. If you would like more databases, simple create another tuple with a database and table list.
+The databases are the easiest to create. once we have made variables and tables, the last step is making a dictionary with keys as database names and the value lists containing all the tables one would like to put in said database(s)
+
 ```python
 # create one database
 custom_databases = {'general.db': ['tdata', 'adata']}
