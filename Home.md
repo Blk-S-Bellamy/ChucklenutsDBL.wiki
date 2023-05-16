@@ -1,3 +1,6 @@
+# NOTE** The Wiki is being redone to fit the new code of 0.4 and as such may cause errors until it is complete, Thank you for your patience :)
+
+
 ## **Welcome to the Chucklenuts_DBL Documentation**
 <img src="https://i.imgur.com/vrASZMW.jpg" width="500px" align="center">
 
