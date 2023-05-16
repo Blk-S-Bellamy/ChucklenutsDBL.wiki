@@ -3,15 +3,16 @@ The beginning of the code in CNDBL contains _two dictionaries and a list_. These
 
 SETUP CODE:
 ```python
-# contains databases and their tables.
-db_and_table_list = [('database.db', ['table'])]
+# contains databases and their tables in a dictionary
+custom_databases = {'general.db': ['tdata', 'adata']}
 
-# tables and their variable keys.
-table_variable_keys = {'table1': [0, 0, 0]}
+# tables and their variable names in a dictionary
+custom_tables = {'tdata': ["name", "place", "timestamp"]}
 
 # contained is variables and their data type in accordance with sqlite3 datatype format. these can be called in creation of tables as references for their variables
-
-table_variables_dict = {1: ["name", "datatype"]}
+custom_vars = {"name": "str",
+               "place": "str",
+               "timestamp": "int"}
 
 ```
 ## Adding database components
@@ -31,17 +32,17 @@ To create the database(s), you need variables, tables to store those variables, 
 
 The key should be numbers counting up, the value of the key_value pair is a list with the variable name, and datatype as defined by [Sqlite](https://www.sqlite.org/datatype3.html)
 ```python
-table_variables_dict = {1: ["name", "TEXT"],
-                  	2: ["place", "TEXT"],
-		        3: ["timestamp", "REAL"]}
+custom_vars = {"name": "str",
+               "place": "str",
+               "timestamp": "int"}
 ```
 
 ### ➕**Define Table**
 
 Next, we use the key to the variables in creating our tables. each number in the key-value pair is a variable to put into the table.
 ```python
-table_variable_keys = {'tdata': [1, 2, 3],
-		       'tdata2': [1, 2, 3]}
+custom_tables = {'tdata': ["name", "place", "timestamp"],
+                 'adata': ["name", "place", "timestamp"]}
 ```
 ❗If there is an error with a table being created and syntax is not the issue, try changing the name. Some table names cannot be used when defining a table in Sqlite3
 
@@ -50,16 +51,16 @@ table_variable_keys = {'tdata': [1, 2, 3],
 The databases are the easiest to create. once we have made variables and put them in the tables as number lists, we simply put whatever name we want for out database (followed by ".db") and insert the tables for said database in a list. If you would like more databases, simple create another tuple with a database and table list.
 ```python
 # create one database
-db_and_table_list = [('general.db', ['tdata', 'tdata2'])]
+custom_databases = {'general.db': ['tdata', 'adata']}
 
 # create two databases
-db_and_table_list = [('general.db', ['tdata', 'tdata2']),
-                     ('general2.db', ['tdata', 'tdata2'])]
+custom_databases = {'general.db': ['tdata', 'adata'],
+                    'general2.db': ['tdata', 'adata']}
 ```
 ❗If there is an error with a table being created and syntax is not the issue, try changing the name. Some table names cannot be used when defining a table in Sqlite3
 
 ### ➕**Deploy Database**
-To deploy the database simply call the function `refresh_database_structure()` like so:
+To deploy the database simply call the function "refresh_database_structure()" like so:
 ```
 refresh_database_structure()
 # OR use function alias like so:
